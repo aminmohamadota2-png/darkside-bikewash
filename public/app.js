@@ -1,8 +1,7 @@
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
-  const prettyPh = (p) => p.replace(/^60/, '0').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2 $3');
-  const state = { cfg: null, me: null, service: null, date: null, time: null };
+  const state = { cfg: null, service: null, date: null, time: null };
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -124,8 +123,8 @@
     ev.preventDefault();
     const f = ev.target; const btn = $('#submit'); const err = $('#form-err');
     const data = Object.fromEntries(new FormData(f));
-    if (!state.me && data.name.trim().length < 2) { err.textContent = 'Please enter your name.'; f.name.focus(); return; }
-    if (!state.me && data.phone.replace(/\D/g, '').length < 9) { err.textContent = 'Please enter a valid phone number.'; f.phone.focus(); return; }
+    if (data.name.trim().length < 2) { err.textContent = 'Please enter your name.'; f.name.focus(); return; }
+    if (data.phone.replace(/\D/g, '').length < 9) { err.textContent = 'Please enter a valid phone number.'; f.phone.focus(); return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Booking…';
     try {
       const b = await api('api/bookings', {
@@ -147,7 +146,6 @@
     $('#done-wa').href = waLink(
       `Hi ${state.cfg.businessName}, I've booked online.\n\nRef: ${b.ref}\nPackage: ${b.service}\nDate: ${longDate(b.date)}\nTime: ${fmt12(b.time)}\nName: ${b.name}` +
       (b.bike ? `\nBike: ${b.bike}` : ''));
-    show('#done-acct', Boolean(state.me)); show('#done-join', !state.me);
     ['#step-service', '#step-time', '#step-details'].forEach((id) => show(id, false));
     document.querySelector('.hero').hidden = true;
     show('#done');
@@ -162,22 +160,8 @@
     init();
   }
 
-  async function loadMe() {
-    try { state.me = await api('api/account/me'); } catch { state.me = null; }
-    const link = $('#acct-link');
-    link.textContent = state.me ? `Hi, ${state.me.name.split(' ')[0]}` : 'Log in';
-    show('#as-user', Boolean(state.me)); show('#f-name', !state.me); show('#f-phone', !state.me);
-    if (state.me) {
-      const p = prettyPh(state.me.phone);
-      $('#as-user').replaceChildren('Booking as ', el('strong', {}, state.me.name), ` · ${p}`);
-      const bike = $('#form').bike;
-      if (!bike.value && state.me.bike) bike.value = state.me.bike;
-    }
-  }
-
   async function init() {
     try {
-      loadMe();
       state.cfg = await api('api/config');
       renderServices();
       $('#foot-addr').textContent = `${state.cfg.businessName} · ${state.cfg.address}`;

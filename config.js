@@ -21,12 +21,6 @@ module.exports = {
   // Pelanggan mesti tempah sekurang-kurangnya X minit lebih awal.
   minLeadMinutes: 120,
 
-  // Pelanggan (yang ada akaun) boleh batal online sehingga X minit sebelum slot.
-  cancelLeadMinutes: 180,
-
-  // Bilangan setem untuk penuh satu kad loyalti. ⚠️ contoh
-  loyaltyCardSize: 10,
-
   // Pelanggan boleh tempah sehingga X hari ke hadapan.
   maxDaysAhead: 60,
 

@@ -51,28 +51,14 @@ db.exec(`
     created_at    TEXT NOT NULL DEFAULT (datetime('now'))
   );
 
-  -- Akaun pelanggan
-  CREATE TABLE IF NOT EXISTS customers (
-    id            INTEGER PRIMARY KEY AUTOINCREMENT,
-    phone         TEXT NOT NULL UNIQUE,
-    name          TEXT NOT NULL,
-    bike          TEXT NOT NULL DEFAULT '',
-    password_hash TEXT NOT NULL,
-    created_at    TEXT NOT NULL DEFAULT (datetime('now'))
-  );
 
   -- Sesi log masuk (token disimpan sebagai hash)
   CREATE TABLE IF NOT EXISTS sessions (
     token_hash TEXT PRIMARY KEY,
-    kind       TEXT NOT NULL,      -- admin | customer
+    kind       TEXT NOT NULL,      -- admin
     user_id    INTEGER NOT NULL,
     expires_at INTEGER NOT NULL
   );
 `);
-
-// Migrasi: pautkan tempahan kepada akaun pelanggan
-const cols = db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name);
-if (!cols.includes('customer_id')) db.exec('ALTER TABLE bookings ADD COLUMN customer_id INTEGER');
-db.exec('CREATE INDEX IF NOT EXISTS idx_bookings_customer ON bookings(customer_id)');
 
 module.exports = { db, DATA_DIR };

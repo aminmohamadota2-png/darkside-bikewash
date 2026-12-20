@@ -213,11 +213,7 @@
       el('td', {}, c.bike || '—'),
       el('td', {}, el('span', { class: 'stamps' }, String(c.visits || 0))),
       el('td', {}, String(c.total)),
-      el('td', {}, c.last_visit ? shortDate(c.last_visit) : '—'),
-      el('td', {}, c.account_id ? el('span', { class: 'acct-cell' }, el('span', { class: 'pill st-completed' }, 'Ada'),
-        el('button', { class: 'btn ghost sm', type: 'button', onclick: () => resetCustomer(c) }, 'Reset'),
-        cfg.user.role === 'owner' ? el('button', { class: 'btn ghost sm', type: 'button', onclick: () => deleteCustomer(c) }, 'Padam') : null)
-        : el('span', { class: 'muted' }, '—')))) : [el('tr', {}, el('td', { colspan: 7, class: 'muted' }, 'Tiada pelanggan.'))]));
+      el('td', {}, c.last_visit ? shortDate(c.last_visit) : '—'))) : [el('tr', {}, el('td', { colspan: 6, class: 'muted' }, 'Tiada pelanggan.'))]));
   }
 
   function tempBox(target, who, password, waPhone) {
@@ -226,17 +222,6 @@
       el('div', {}, `Kata laluan sementara untuk ${who}: `, el('code', {}, password)),
       el('div', { class: 'muted small' }, 'Salin sekarang — ia tidak akan dipaparkan lagi.'),
       waPhone ? el('a', { class: 'btn wa sm', target: '_blank', rel: 'noopener', href: `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` }, 'Hantar di WhatsApp') : null));
-  }
-
-  async function resetCustomer(c) {
-    if (!confirm(`Reset kata laluan akaun ${c.name} (${prettyPhone(c.phone)})?`)) return;
-    try { const r = await api(`api/admin/customers/${c.account_id}/reset`, { method: 'POST', body: {} }); tempBox('#cust-temp', r.name, r.password, r.phone); window.scrollTo(0, 0); }
-    catch (e) { alert(e.message); }
-  }
-  async function deleteCustomer(c) {
-    if (!confirm(`Padam akaun online ${c.name}? Sejarah tempahan kekal.`)) return;
-    try { await api(`api/admin/customers/${c.account_id}`, { method: 'DELETE' }); loadCustomers(); }
-    catch (e) { alert(e.message); }
   }
 
   // ── Akaun & staff ──
