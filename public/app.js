@@ -42,10 +42,20 @@
         type: 'button', class: 'service', 'aria-pressed': 'false', 'data-id': s.id,
         onclick: () => pickService(s),
       },
-        el('span', { class: 'svc-top' }, el('span', { class: 'svc-name' }, s.name), el('span', { class: 'svc-price' }, s.price)),
-        el('span', { class: 'svc-desc' }, s.desc),
-        el('span', { class: 'svc-dur' }, '⏱ ', s.durationLabel),
+        artFor(s),
+        el('span', { class: 'svc-body' },
+          el('span', { class: 'svc-top' }, el('span', { class: 'svc-name' }, s.name), el('span', { class: 'svc-price' }, s.price)),
+          el('span', { class: 'svc-desc' }, s.desc),
+          el('span', { class: 'svc-dur' }, '⏱ ', s.durationLabel)),
       )));
+  }
+
+  // Gambar sebenar (jika ada dalam config) atau ilustrasi beranimasi.
+  function artFor(s) {
+    const box = el('span', { class: 'svc-art' });
+    if (s.image) box.append(el('img', { src: s.image, alt: '', loading: 'lazy' }));
+    else box.innerHTML = (window.DSRG_ART || {})[s.id] || (window.DSRG_ART || {}).default || '';
+    return box;
   }
 
   function pickService(s) {

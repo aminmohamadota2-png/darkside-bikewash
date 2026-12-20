@@ -12,6 +12,8 @@ const HOST = process.env.HOST || '127.0.0.1';
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const ADMIN_SESSION_DAYS = 7;
 const ADMIN_COOKIE = 'dsrg_admin';
+// Alamat halaman admin. Tukar kepada laluan rahsia, cth. ADMIN_PATH=/urus-dsrg-8k2
+const ADMIN_PATH = ('/' + String(process.env.ADMIN_PATH || '/admin').replace(/^\/+|\/+$/g, '')).replace(/[^\w/-]/g, '');
 
 // ───────────────────────── Setup kali pertama ─────────────────────────
 const SETUP_FILE = path.join(DATA_DIR, 'SETUP-CODE.txt');
@@ -28,7 +30,7 @@ function refreshSetup() {
     fs.writeFileSync(SETUP_FILE, setupCode + '\n', { mode: 0o600 });
     console.log('═══════════════════════════════════════════════════');
     console.log(`  KOD SETUP ADMIN: ${setupCode}`);
-    console.log('  Buka /admin dan masukkan kod ini untuk cipta akaun owner.');
+    console.log(`  Buka ${ADMIN_PATH} dan masukkan kod ini untuk cipta akaun owner.`);
     console.log(`  (Kod juga disimpan di ${SETUP_FILE})`);
     console.log('═══════════════════════════════════════════════════');
   }
@@ -242,11 +244,11 @@ function readJson(req) {
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const STATIC = {
   '/': 'index.html', '/index.html': 'index.html',
-  '/admin': 'admin.html', '/admin.html': 'admin.html',
-  '/style.css': 'style.css', '/app.js': 'app.js', '/admin.js': 'admin.js',
+  [ADMIN_PATH]: 'admin.html',
+  '/style.css': 'style.css', '/app.js': 'app.js', '/art.js': 'art.js', '/admin.js': 'admin.js',
   '/favicon.png': 'favicon.png', '/logo.png': 'logo.png',
 };
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 function serveStatic(res, file) {
   fs.readFile(path.join(PUBLIC_DIR, file), (err, buf) => {
@@ -263,7 +265,7 @@ function publicConfig() {
     today: dayToDate(today), maxDaysAhead: config.maxDaysAhead,
     closedWeekdays: Object.entries(HOURS).filter(([, h]) => !h).map(([d]) => +d),
     blockedDates: blocked,
-    services: config.services.map(({ id, name, price, durationLabel, desc }) => ({ id, name, price, durationLabel, desc })),
+    services: config.services.map(({ id, name, price, durationLabel, desc, image }) => ({ id, name, price, durationLabel, desc, image })),
   };
 }
 
@@ -274,6 +276,7 @@ async function handle(req, res) {
   const m = req.method;
 
   if ((m === 'GET' || m === 'HEAD') && STATIC[p]) return serveStatic(res, STATIC[p]);
+  if ((m === 'GET' || m === 'HEAD') && /^\/images\/[\w-]+\.(jpe?g|png|webp)$/i.test(p)) return serveStatic(res, p.slice(1));
   if (m === 'GET' && p === '/health') return send(res, 200, { ok: true });
   if (!p.startsWith('/api/')) throw new HttpError(404, 'Not found');
 
@@ -460,7 +463,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, HOST, () => console.log(`DSRG booking berjalan di http://${HOST}:${PORT}`));
+server.listen(PORT, HOST, () => console.log(`DSRG booking berjalan di http://${HOST}:${PORT}  ·  admin: ${ADMIN_PATH}`));
 
 // Buang sesi tamat tempoh & had kadar lapuk setiap jam.
 setInterval(() => {

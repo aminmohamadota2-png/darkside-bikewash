@@ -63,6 +63,16 @@ systemctl status dsrg-booking      # mesti "active (running)"
 curl http://127.0.0.1:3000/health       # {"ok":true}
 ```
 
+### Sembunyikan halaman admin (disyorkan)
+
+Pelanggan tak nampak sebarang link ke admin. Untuk lebih selamat, tukar alamat admin kepada laluan rahsia yang hanya kau tahu. Dalam `.env`:
+
+```
+ADMIN_PATH=/urus-dsrg-8k2
+```
+
+Kemudian `systemctl restart dsrg-booking`. Sekarang admin di `https://DOMAIN-KAU/urus-dsrg-8k2`, dan `/admin` memaparkan "Not found". Simpan link tu dalam bookmark. Dalam langkah di bawah, tukar `/admin` kepada laluan rahsia kau.
+
 ### Cipta akaun admin (sekali sahaja)
 
 Kali pertama aplikasi berjalan, ia jana **kod setup**. Lihat kod tu:
@@ -128,6 +138,14 @@ cd /opt/dsrg-booking
 sudo -u dsrg git pull
 systemctl restart dsrg-booking
 ```
+
+## Letak gambar sebenar pada kad servis
+
+Secara default, setiap servis ada ilustrasi motor beranimasi. Untuk guna gambar sebenar dari bengkel:
+
+1. Letak gambar dalam `public/images/` (contohnya `bike-wash.jpg`, saiz lebih kurang 1200×600, nisbah 2:1).
+2. Dalam `config.js`, tambah `image: 'images/bike-wash.jpg',` pada servis tersebut.
+3. `git push`, kemudian `git pull` di server dan restart.
 
 ## Ubah waktu operasi, harga atau pakej
 

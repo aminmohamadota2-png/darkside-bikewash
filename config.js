@@ -41,6 +41,9 @@ module.exports = {
   // (guna anggaran maksimum supaya tak bertindih).
   // "days" = servis berbilang hari (ambil sepanjang hari).
   // ⚠️ HARGA & TEMPOH CONTOH — tukar kepada harga sebenar.
+  // Gambar sebenar (pilihan): letak fail dalam public/images/ dan tambah
+  //   image: 'images/bike-wash.jpg',
+  // pada servis tersebut. Tanpa gambar, ilustrasi beranimasi digunakan.
   services: [
     {
       id: 'bike-wash',
