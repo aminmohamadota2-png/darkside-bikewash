@@ -12,15 +12,30 @@
   <header class="top">
     <div class="wrap top-inner">
       <span class="brand"><img src="logo.png" alt="" width="36" height="36"> DSRG <em>ADMIN</em></span>
-      <button class="btn ghost sm" id="logout" hidden>Log keluar</button>
+      <span class="admin-user"><span class="muted small" id="who"></span> <button class="btn ghost sm" id="logout" hidden>Log keluar</button></span>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Setup kali pertama -->
+    <section id="setup-view" class="card login" hidden>
+      <h1>Setup admin</h1>
+      <p class="muted">Cipta akaun <b>owner</b>. Kod setup dipaparkan dalam log server, dan juga disimpan dalam fail <code>data/SETUP-CODE.txt</code>.</p>
+      <form id="setup-form">
+        <label>Kod setup <input name="code" required autocomplete="off" spellcheck="false"></label>
+        <label>Nama <input name="name" required maxlength="80" placeholder="cth. Hazim"></label>
+        <label>Username <input name="username" required maxlength="40" autocomplete="username" placeholder="cth. hazim"></label>
+        <label><span>Kata laluan <span class="opt">(min 8 aksara)</span></span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn primary" type="submit">Cipta akaun owner</button>
+        <p class="err" id="setup-err" role="alert"></p>
+      </form>
+    </section>
+
     <!-- Log masuk -->
     <section id="login-view" class="card login" hidden>
       <h1>Log masuk admin</h1>
       <form id="login-form">
+        <label>Username <input name="username" autocomplete="username" required></label>
         <label>Kata laluan <input type="password" name="password" autocomplete="current-password" required></label>
         <button class="btn primary" type="submit">Masuk</button>
         <p class="err" id="login-err" role="alert"></p>
@@ -35,6 +50,7 @@
         <button role="tab" data-tab="add">Tambah</button>
         <button role="tab" data-tab="blocks">Tutup hari</button>
         <button role="tab" data-tab="customers">Pelanggan</button>
+        <button role="tab" data-tab="account">Akaun</button>
       </nav>
 
       <div class="tab" id="tab-schedule">
@@ -88,13 +104,36 @@
 
       <div class="tab" id="tab-customers" hidden>
         <input type="search" id="cust-search" placeholder="Cari nama, telefon atau motor…">
-        <p class="muted">Setem loyalti = bilangan lawatan bertanda <b>Selesai</b>.</p>
+        <p class="muted">Setem loyalti = bilangan lawatan bertanda <b>Selesai</b>. Pelanggan lupa kata laluan? Tekan <b>Reset</b> dan hantar kata laluan sementara kepada mereka di WhatsApp.</p>
+        <div id="cust-temp"></div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>Nama</th><th>Telefon</th><th>Motor</th><th>Setem</th><th>Tempahan</th><th>Lawatan terakhir</th></tr></thead>
+            <thead><tr><th>Nama</th><th>Telefon</th><th>Motor</th><th>Setem</th><th>Tempahan</th><th>Lawatan terakhir</th><th>Akaun online</th></tr></thead>
             <tbody id="cust-body"></tbody>
           </table>
         </div>
+      </div>
+      <div class="tab" id="tab-account" hidden>
+        <h3 class="section-title">Tukar kata laluan saya</h3>
+        <form id="pw-form" class="card">
+          <label>Kata laluan semasa <input name="current" type="password" autocomplete="current-password" required></label>
+          <label><span>Kata laluan baru <span class="opt">(min 8 aksara)</span></span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+          <button class="btn primary" type="submit">Tukar</button>
+          <p class="ok" id="pw-ok" role="status"></p>
+          <p class="err" id="pw-err" role="alert"></p>
+        </form>
+
+        <h3 class="section-title">Akaun staff</h3>
+        <div id="staff-temp"></div>
+        <ul id="staff-list" class="plain-list"></ul>
+        <form id="staff-form" class="card row-form staff-form" hidden>
+          <label>Nama <input name="name" maxlength="80" placeholder="cth. Amir"></label>
+          <label>Username <input name="username" required maxlength="40" placeholder="cth. amir"></label>
+          <label>Peranan <select name="role"><option value="staff">Staff</option><option value="owner">Owner</option></select></label>
+          <button class="btn primary" type="submit">Tambah staff</button>
+        </form>
+        <p class="err" id="staff-err" role="alert"></p>
+        <p class="muted small" id="staff-help">Staff boleh urus tempahan, hari tutup dan pelanggan. Hanya owner boleh tambah atau buang staff.</p>
       </div>
     </section>
   </main>

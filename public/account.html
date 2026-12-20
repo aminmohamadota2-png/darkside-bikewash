@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account · Darkside Racing Garage</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>RACING GARAGE</em></a>
+      <a class="top-link" href="./">Book a slot</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Log masuk -->
+    <section class="card auth-card" id="login-view" hidden>
+      <h1>Log in</h1>
+      <p class="muted">See your bookings and loyalty stamps.</p>
+      <form id="login-form">
+        <label>Phone number <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="012-345 6789"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Log in</button>
+        <p class="err" id="login-err" role="alert"></p>
+      </form>
+      <p class="switch">New here? <button type="button" data-go="register">Create an account</button></p>
+      <p class="switch small">Forgot password? <a id="forgot-wa" target="_blank" rel="noopener">WhatsApp us</a> and we'll reset it.</p>
+    </section>
+
+    <!-- Daftar -->
+    <section class="card auth-card" id="register-view" hidden>
+      <h1>Create account</h1>
+      <p class="muted">Book faster, track your slots, collect a stamp every visit.</p>
+      <form id="register-form">
+        <label>Name <input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Phone number (WhatsApp) <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="012-345 6789"></label>
+        <label><span>Motorcycle model <span class="opt">(optional)</span></span><input name="bike" maxlength="80" placeholder="e.g. Yamaha R25"></label>
+        <label><span>Password <span class="opt">(min 8 characters)</span></span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+        <button class="btn primary" type="submit">Create account</button>
+        <p class="err" id="register-err" role="alert"></p>
+      </form>
+      <p class="switch">Already have an account? <button type="button" data-go="login">Log in</button></p>
+    </section>
+
+    <!-- Akaun -->
+    <section id="account-view" hidden>
+      <div class="acct-head">
+        <div>
+          <p class="eyebrow">My account</p>
+          <h1 id="acct-name"></h1>
+          <p class="muted" id="acct-phone"></p>
+        </div>
+        <a class="btn primary" href="./">Book a slot</a>
+      </div>
+
+      <div class="loyalty">
+        <img src="logo.png" alt="">
+        <div class="loyalty-info">
+          <h2>Loyalty card</h2>
+          <p class="muted" id="loyalty-text"></p>
+          <div class="stamp-row" id="stamps"></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Upcoming</h2>
+      <div id="upcoming"></div>
+      <h2 class="section-title">History</h2>
+      <div id="history"></div>
+
+      <h2 class="section-title">Settings</h2>
+      <details class="card">
+        <summary>Edit profile</summary>
+        <form id="profile-form">
+          <label>Name <input name="name" required maxlength="80"></label>
+          <label>Motorcycle model <input name="bike" maxlength="80"></label>
+          <button class="btn primary" type="submit">Save</button>
+          <p class="ok" id="profile-ok" role="status"></p>
+          <p class="err" id="profile-err" role="alert"></p>
+        </form>
+      </details>
+      <details class="card">
+        <summary>Change password</summary>
+        <form id="password-form">
+          <label>Current password <input name="current" type="password" autocomplete="current-password" required></label>
+          <label>New password <input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+          <button class="btn primary" type="submit">Change password</button>
+          <p class="ok" id="password-ok" role="status"></p>
+          <p class="err" id="password-err" role="alert"></p>
+        </form>
+      </details>
+      <p><button class="btn ghost" type="button" id="logout">Log out</button></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><p id="foot-addr"></p></div>
+  </footer>
+
+  <script src="account.js"></script>
+</body>
+</html>

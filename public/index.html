@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book Your Slot · Darkside Racing Garage</title>
-  <meta name="description" content="Book your slot at Darkside Racing Garage, Ampang: bike wash, service, accessories installation and LED light custom.">
+  <meta name="description" content="Book your bike wash or detailing slot at Darkside Racing Garage, Ampang.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +12,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <span class="brand"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>RACING GARAGE</em></span>
-      <span class="top-tag">Taman Pandan Mewah · Ampang</span>
+      <a class="top-link" id="acct-link" href="account.html">Log in</a>
     </div>
   </header>
 
@@ -22,7 +22,7 @@
       <div>
         <p class="eyebrow">Darkside Racing Garage</p>
         <h1>Book your slot now</h1>
-        <p class="lede">Bike wash, service, accessories and LED custom. Pick a time, skip the queue.</p>
+        <p class="lede">Bike wash &amp; detailing by appointment. Pick a time, skip the queue.</p>
       </div>
     </section>
 
@@ -42,10 +42,11 @@
       <h2><span class="num">3</span> Your details</h2>
       <div class="summary" id="summary"></div>
       <form id="form" novalidate>
-        <label>Name
+        <div class="as-user" id="as-user" hidden></div>
+        <label id="f-name">Name
           <input name="name" autocomplete="name" required maxlength="80" placeholder="Your name">
         </label>
-        <label>Phone (WhatsApp)
+        <label id="f-phone">Phone (WhatsApp)
           <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="012-345 6789">
         </label>
         <label>Motorcycle model
@@ -67,6 +68,8 @@
       <dl class="done-list" id="done-list"></dl>
       <p class="muted">We'll confirm your slot on WhatsApp. Tap below to send us your booking details now.</p>
       <a class="btn wa" id="done-wa" target="_blank" rel="noopener">Send to WhatsApp</a>
+      <a class="btn ghost" id="done-acct" href="account.html">View my bookings</a>
+      <p class="muted small" id="done-join" hidden><a href="account.html#register">Create an account</a> to track your bookings and collect loyalty stamps.</p>
       <button class="btn ghost" type="button" id="again">Book another slot</button>
     </section>
   </main>

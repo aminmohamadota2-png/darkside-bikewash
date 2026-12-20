@@ -1,11 +1,13 @@
 # DSRG Booking
 
-Sistem tempahan online untuk **Darkside Racing Garage**: pelanggan pilih pakej, tarikh dan masa, kemudian isi butiran. Pemilik kedai urus semua tempahan di halaman admin.
+Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Racing Garage**: pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
 
 - **Tanpa pakej luar.** Hanya perlu Node.js 22.13 atau lebih baru. Database SQLite ada dalam Node.
-- **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya LED Custom tutup 3 jam).
+- **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya Polish & Ceramic tutup 5 jam).
 - **WhatsApp kekal.** Selepas tempah, pelanggan boleh terus hantar butiran ke WhatsApp kedai.
-- **Halaman admin** (`/admin`): jadual, sahkan atau batal tempahan, tambah tempahan manual, tutup hari cuti, senarai pelanggan dan setem loyalti.
+- **Log masuk pelanggan** (`/account`): daftar dengan nombor telefon, lihat dan batal tempahan, kad setem loyalti. Pelanggan tanpa akaun masih boleh tempah.
+- **Log masuk admin** (`/admin`): akaun owner dicipta terus di browser kali pertama. Owner boleh tambah akaun staff.
+- **Halaman admin**: jadual, sahkan atau batal tempahan, tambah tempahan manual, tutup hari cuti, senarai pelanggan dan setem loyalti.
 - **Backup database harian** secara automatik.
 
 ---
@@ -47,7 +49,6 @@ useradd --system --home /opt/dsrg-booking --shell /usr/sbin/nologin dsrg
 git clone https://github.com/USERNAME-KAU/dsrg-booking.git /opt/dsrg-booking
 cd /opt/dsrg-booking
 cp .env.example .env
-nano .env                 # tukar ADMIN_PASSWORD kepada kata laluan yang kuat
 chown -R dsrg:dsrg /opt/dsrg-booking
 chmod 600 .env
 ```
@@ -60,6 +61,25 @@ systemctl daemon-reload
 systemctl enable --now dsrg-booking
 systemctl status dsrg-booking      # mesti "active (running)"
 curl http://127.0.0.1:3000/health       # {"ok":true}
+```
+
+### Cipta akaun admin (sekali sahaja)
+
+Kali pertama aplikasi berjalan, ia jana **kod setup**. Lihat kod tu:
+
+```bash
+cat /opt/dsrg-booking/data/SETUP-CODE.txt
+```
+
+Buka `https://DOMAIN-KAU/admin` (selepas langkah 5), masukkan kod tu, kemudian pilih username dan kata laluan owner. Selesai. Kod setup akan dipadam secara automatik.
+
+**Tambah staff:** pergi ke tab **Akaun**, kemudian **Tambah staff**. Sistem akan beri kata laluan sementara. Hantar kepada staff dan minta dia tukar selepas log masuk.
+
+**Pelanggan lupa kata laluan:** pergi ke tab **Pelanggan**, kemudian **Reset**. Hantar kata laluan sementara kepada pelanggan di WhatsApp (ada butang).
+
+**Owner lupa kata laluan sendiri:** di server, jalankan:
+```bash
+cd /opt/dsrg-booking && sudo -u dsrg node -e "const a=require('./auth');const {db}=require('./db');const p=a.tempPassword();db.prepare('UPDATE admins SET password_hash=? WHERE username=?').run(a.hashPassword(p),'USERNAME-KAU');console.log('Kata laluan baru:',p)"
 ```
 
 ## 5. Sambungkan domain + HTTPS
@@ -115,7 +135,7 @@ systemctl restart dsrg-booking
 
 Semua tetapan ada dalam **`config.js`**: waktu buka, bilangan bay, pakej, harga, tempoh, dan berapa jam lebih awal pelanggan mesti tempah. Ubah, `git push`, kemudian `git pull` dan restart di server.
 
-> ⚠️ Waktu operasi sekarang ditetapkan **11:00–20:00 setiap hari** sebagai contoh. Harga dan tempoh servis juga contoh. Sahkan waktu sebenar dan ubah dalam `config.js`.
+> ⚠️ Waktu operasi, harga servis, bilangan bay (2) dan saiz kad loyalti (10 setem) sekarang ditetapkan **11:00–20:00 setiap hari** sebagai contoh. Sahkan waktu sebenar dan ubah dalam `config.js`.
 
 ## Pulihkan dari backup
 
@@ -130,8 +150,9 @@ systemctl start dsrg-booking
 ## Cuba di komputer sendiri
 
 ```bash
-ADMIN_PASSWORD=testpass123 npm start
-# buka http://127.0.0.1:3000  dan  http://127.0.0.1:3000/admin
+npm start
+# kod setup keluar di terminal
+# buka http://127.0.0.1:3000  ·  /account  ·  /admin
 ```
 
 ---
@@ -141,8 +162,9 @@ ADMIN_PASSWORD=testpass123 npm start
 ```
 config.js            tetapan kedai (waktu, pakej, harga)
 server.js            server + API
+auth.js              kata laluan (scrypt) & sesi log masuk
 db.js                database SQLite
-public/              halaman pelanggan (index) & admin
+public/              halaman tempahan (index), akaun pelanggan (account) & admin
 scripts/backup.js    backup harian
 deploy/              fail systemd & nginx
 ```

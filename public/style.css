@@ -32,6 +32,36 @@ a { color: #ff6a5f; }
 .brand img { border-radius: 8px; }
 .brand em { font-style: normal; font-weight: 400; color: var(--accent); letter-spacing: .08em; }
 .top-tag { color: var(--muted); font-size: 13px; }
+.top-link { color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; }
+.top-link:hover { border-color: var(--accent); }
+.as-user { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--muted); }
+.as-user strong { color: var(--text); }
+.small { font-size: 14px; }
+
+/* Akaun pelanggan */
+.auth-card { max-width: 420px; margin: 48px auto; }
+.auth-card h1 { font-size: 28px; }
+.switch { text-align: center; color: var(--muted); margin-top: 14px; }
+.switch button { background: none; border: 0; color: #ff6a5f; font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+.acct-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 36px 0 8px; }
+.acct-head h1 { margin: 0; }
+.loyalty { background: linear-gradient(135deg, #1a0606, #0d0d0d 60%); border: 1px solid #3a1210; border-radius: 18px; padding: 20px; margin: 18px 0; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.loyalty img { width: 64px; height: 64px; border-radius: 12px; }
+.loyalty-info { flex: 1; min-width: 200px; }
+.loyalty-info h2 { margin: 0 0 4px; font-size: 18px; }
+.stamp-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.stamp { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed #4a2523; display: grid; place-items: center; font-size: 13px; color: #fff; font-weight: 800; }
+.stamp.on { background: var(--accent); border: 2px solid var(--accent); }
+.mybk { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.mybk-when { min-width: 120px; }
+.mybk-when strong { display: block; font-size: 17px; }
+.mybk-main { flex: 1; min-width: 180px; }
+.section-title { font-size: 16px; margin: 28px 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+details.card { margin-top: 10px; }
+details.card summary { cursor: pointer; font-weight: 700; }
+details.card form { margin-top: 14px; }
+.temp-pass { background: #0a1f12; border: 1px solid #1f5a35; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.temp-pass code { font-size: 18px; color: #7ee2a8; letter-spacing: .05em; }
 
 /* Hero */
 .hero { padding: 40px 0 12px; display: flex; align-items: center; gap: 28px; }
@@ -182,3 +212,10 @@ input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible
   .bcard-time { width: auto; flex-direction: row; gap: 8px; align-items: baseline; }
   .bcard-time strong { font-size: 18px; }
 }
+a.brand { color: inherit; text-decoration: none; }
+.admin-user { display: inline-flex; align-items: center; gap: 10px; }
+.staff-form { grid-template-columns: 1fr 1fr auto auto; }
+@media (max-width: 600px) { .staff-form { grid-template-columns: 1fr; } }
+.section-title:first-child { margin-top: 4px; }
+code { background: var(--panel-2); padding: 1px 6px; border-radius: 6px; }
+.acct-cell { display: inline-flex; gap: 6px; align-items: center; }

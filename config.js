@@ -21,6 +21,12 @@ module.exports = {
   // Pelanggan mesti tempah sekurang-kurangnya X minit lebih awal.
   minLeadMinutes: 120,
 
+  // Pelanggan (yang ada akaun) boleh batal online sehingga X minit sebelum slot.
+  cancelLeadMinutes: 180,
+
+  // Bilangan setem untuk penuh satu kad loyalti. ⚠️ contoh
+  loyaltyCardSize: 10,
+
   // Pelanggan boleh tempah sehingga X hari ke hadapan.
   maxDaysAhead: 60,
 
@@ -40,7 +46,7 @@ module.exports = {
   // Pakej servis. "duration" = minit yang ditutup dalam jadual
   // (guna anggaran maksimum supaya tak bertindih).
   // "days" = servis berbilang hari (ambil sepanjang hari).
-  // ⚠️ HARGA & TEMPOH CONTOH — tukar kepada harga sebenar bengkel.
+  // ⚠️ HARGA & TEMPOH CONTOH — tukar kepada harga sebenar.
   services: [
     {
       id: 'bike-wash',
@@ -51,28 +57,28 @@ module.exports = {
       desc: 'Snow foam wash, rinse and blow dry. Rims, tyres and exhaust wiped clean.',
     },
     {
-      id: 'service',
-      name: 'Motorcycle Service',
-      price: 'From RM50',
+      id: 'wash-wax',
+      name: 'Wash & Wax',
+      price: 'RM35',
       duration: 60,
       durationLabel: '45 min – 1 hr',
-      desc: 'Engine oil change, chain clean and lube, brake and general safety check.',
+      desc: 'Full bike wash plus hand wax for deep gloss and protection. Tyre shine included.',
     },
     {
-      id: 'accessories',
-      name: 'Accessories Installation',
-      price: 'From RM30',
-      duration: 60,
-      durationLabel: '30 min – 1 hr',
-      desc: 'Levers, grips, mirrors, sliders, phone holders and more. Bring your parts or buy from us.',
+      id: 'full-detailing',
+      name: 'Full Detailing',
+      price: 'RM80',
+      duration: 120,
+      durationLabel: '1.5 – 2 hrs',
+      desc: 'Deep clean every corner: engine, chain, rims and plastics, then polish and sealant finish.',
     },
     {
-      id: 'led-custom',
-      name: 'LED Light Custom',
-      price: 'From RM100',
-      duration: 180,
-      durationLabel: '2 – 3 hrs',
-      desc: 'Custom LED headlight, tail light, signal and DRL builds, wired clean and tested.',
+      id: 'polish-ceramic',
+      name: 'Polish & Ceramic Coating',
+      price: 'From RM250',
+      duration: 300,
+      durationLabel: '4 – 5 hrs',
+      desc: 'Paint correction polish to remove swirls, then ceramic coating for long-lasting shine.',
     },
   ],
 };

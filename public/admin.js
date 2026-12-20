@@ -23,7 +23,7 @@
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
     });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401 && !path.endsWith('login')) { showLogin(); throw new Error(j.error || 'Sila log masuk.'); }
+    if (r.status === 401 && !/(login|setup|password)$/.test(path)) { showLogin(); throw new Error(j.error || 'Sila log masuk.'); }
     if (!r.ok) throw new Error(j.error || 'Ralat. Cuba lagi.');
     return j;
   }
@@ -41,13 +41,14 @@
   };
 
   // ── Paparan ──
-  function showLogin() { $('#login-view').hidden = false; $('#app-view').hidden = true; $('#logout').hidden = true; }
-  function showApp() { $('#login-view').hidden = true; $('#app-view').hidden = false; $('#logout').hidden = false; }
+  function showOnly(id) { for (const v of ['#setup-view', '#login-view', '#app-view']) $(v).hidden = v !== id; $('#logout').hidden = id !== '#app-view'; if (id !== '#app-view') $('#who').textContent = ''; }
+  const showLogin = () => showOnly('#login-view');
+  const showApp = () => showOnly('#app-view');
 
   function switchTab(name) {
     $$('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     $$('.tab').forEach((t) => { t.hidden = t.id !== `tab-${name}`; });
-    ({ schedule: loadSchedule, pending: loadPending, blocks: loadBlocks, customers: loadCustomers, add: () => {} })[name]();
+    ({ schedule: loadSchedule, pending: loadPending, blocks: loadBlocks, customers: loadCustomers, account: loadStaff, add: () => {} })[name]();
   }
 
   // ── Kad tempahan ──
@@ -212,14 +213,63 @@
       el('td', {}, c.bike || '—'),
       el('td', {}, el('span', { class: 'stamps' }, String(c.visits || 0))),
       el('td', {}, String(c.total)),
-      el('td', {}, c.last_visit ? shortDate(c.last_visit) : '—'))) : [el('tr', {}, el('td', { colspan: 6, class: 'muted' }, 'Tiada pelanggan.'))]));
+      el('td', {}, c.last_visit ? shortDate(c.last_visit) : '—'),
+      el('td', {}, c.account_id ? el('span', { class: 'acct-cell' }, el('span', { class: 'pill st-completed' }, 'Ada'),
+        el('button', { class: 'btn ghost sm', type: 'button', onclick: () => resetCustomer(c) }, 'Reset'),
+        cfg.user.role === 'owner' ? el('button', { class: 'btn ghost sm', type: 'button', onclick: () => deleteCustomer(c) }, 'Padam') : null)
+        : el('span', { class: 'muted' }, '—')))) : [el('tr', {}, el('td', { colspan: 7, class: 'muted' }, 'Tiada pelanggan.'))]));
+  }
+
+  function tempBox(target, who, password, waPhone) {
+    const msg = `Salam ${who}, kata laluan sementara akaun ${cfg.businessName} anda: ${password}\nSila log masuk dan tukar kata laluan.`;
+    $(target).replaceChildren(el('div', { class: 'temp-pass' },
+      el('div', {}, `Kata laluan sementara untuk ${who}: `, el('code', {}, password)),
+      el('div', { class: 'muted small' }, 'Salin sekarang — ia tidak akan dipaparkan lagi.'),
+      waPhone ? el('a', { class: 'btn wa sm', target: '_blank', rel: 'noopener', href: `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` }, 'Hantar di WhatsApp') : null));
+  }
+
+  async function resetCustomer(c) {
+    if (!confirm(`Reset kata laluan akaun ${c.name} (${prettyPhone(c.phone)})?`)) return;
+    try { const r = await api(`api/admin/customers/${c.account_id}/reset`, { method: 'POST', body: {} }); tempBox('#cust-temp', r.name, r.password, r.phone); window.scrollTo(0, 0); }
+    catch (e) { alert(e.message); }
+  }
+  async function deleteCustomer(c) {
+    if (!confirm(`Padam akaun online ${c.name}? Sejarah tempahan kekal.`)) return;
+    try { await api(`api/admin/customers/${c.account_id}`, { method: 'DELETE' }); loadCustomers(); }
+    catch (e) { alert(e.message); }
+  }
+
+  // ── Akaun & staff ──
+  async function loadStaff() {
+    const isOwner = cfg.user.role === 'owner';
+    $('#staff-form').hidden = !isOwner;
+    try {
+      const { staff } = await api('api/admin/staff');
+      $('#staff-list').replaceChildren(...staff.map((s) => el('li', {},
+        el('span', {}, el('strong', {}, s.name), ` · ${s.username} `, el('span', { class: 'pill' }, s.role === 'owner' ? 'Owner' : 'Staff'),
+          s.id === cfg.user.id ? el('span', { class: 'muted small' }, ' (anda)') : null),
+        isOwner && s.id !== cfg.user.id ? el('span', { class: 'acct-cell' },
+          el('button', { class: 'btn ghost sm', type: 'button', onclick: async () => {
+            if (!confirm(`Reset kata laluan ${s.username}?`)) return;
+            try { const r = await api(`api/admin/staff/${s.id}/reset`, { method: 'POST', body: {} }); tempBox('#staff-temp', r.username, r.password); } catch (e) { alert(e.message); }
+          } }, 'Reset'),
+          el('button', { class: 'btn ghost sm', type: 'button', onclick: async () => {
+            if (!confirm(`Buang akaun ${s.username}?`)) return;
+            try { await api(`api/admin/staff/${s.id}`, { method: 'DELETE' }); loadStaff(); } catch (e) { alert(e.message); }
+          } }, 'Buang')) : null)));
+    } catch (e) { $('#staff-err').textContent = e.message; }
   }
 
   // ── Mula ──
   async function boot() {
     try {
+      const st = await api('api/admin/status');
+      if (st.setupNeeded) return showOnly('#setup-view');
+    } catch {}
+    try {
       cfg = await api('api/admin/me');
       showApp();
+      $('#who').textContent = `${cfg.user.name} (${cfg.user.role === 'owner' ? 'owner' : 'staff'})`;
       $('#sched-date').value = cfg.today;
       $('#add-date').min = cfg.today;
       $('#add-service').replaceChildren(el('option', { value: '' }, '— Pilih —'),
@@ -232,8 +282,28 @@
   $('#login-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     $('#login-err').textContent = '';
-    try { await api('api/admin/login', { method: 'POST', body: { password: ev.target.password.value } }); ev.target.reset(); boot(); }
+    try { await api('api/admin/login', { method: 'POST', body: Object.fromEntries(new FormData(ev.target)) }); ev.target.reset(); boot(); }
     catch (e) { $('#login-err').textContent = e.message; }
+  });
+  $('#setup-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('#setup-err').textContent = '';
+    try { await api('api/admin/setup', { method: 'POST', body: Object.fromEntries(new FormData(ev.target)) }); ev.target.reset(); boot(); }
+    catch (e) { $('#setup-err').textContent = e.message; }
+  });
+  $('#pw-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('#pw-err').textContent = ''; $('#pw-ok').textContent = '';
+    try { await api('api/admin/password', { method: 'POST', body: Object.fromEntries(new FormData(ev.target)) }); ev.target.reset(); $('#pw-ok').textContent = 'Kata laluan ditukar.'; }
+    catch (e) { $('#pw-err').textContent = e.message; }
+  });
+  $('#staff-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('#staff-err').textContent = '';
+    try {
+      const r = await api('api/admin/staff', { method: 'POST', body: Object.fromEntries(new FormData(ev.target)) });
+      ev.target.reset(); tempBox('#staff-temp', r.username, r.password); loadStaff();
+    } catch (e) { $('#staff-err').textContent = e.message; }
   });
   $('#logout').addEventListener('click', async () => { await api('api/admin/logout', { method: 'POST', body: {} }).catch(() => {}); showLogin(); });
   $$('.tabs [role=tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
