@@ -2,7 +2,7 @@
   "name": "dsrg-booking",
   "version": "1.0.0",
   "private": true,
-  "description": "Sistem tempahan online untuk Darkside Racing Garage",
+  "description": "Sistem tempahan online untuk Darkside Bikewash",
   "main": "server.js",
   "engines": { "node": ">=22.13" },
   "scripts": {

@@ -5,9 +5,9 @@
 // ─────────────────────────────────────────────────────────────
 
 module.exports = {
-  businessName: 'Darkside Racing Garage',
+  businessName: 'Darkside Bikewash',
   whatsapp: '60106532090', // nombor tanpa "+" atau "-"
-  address: 'Blok 10, Taman Pandan Mewah, Ampang, Selangor',
+  address: 'Kedai Din, Sentul, Kuala Lumpur',
 
   // Waktu Malaysia (UTC+8). Jangan ubah.
   timezoneOffsetMinutes: 480,
@@ -16,7 +16,7 @@ module.exports = {
   bays: 2, // ⚠️ contoh: 2 motor serentak
 
   // Jarak antara slot masa (minit).
-  slotIntervalMinutes: 30,
+  slotIntervalMinutes: 60, // slot setiap jam
 
   // Pelanggan mesti tempah sekurang-kurangnya X minit lebih awal.
   minLeadMinutes: 120,
@@ -26,15 +26,14 @@ module.exports = {
 
   // Waktu operasi ikut hari: [buka, tutup] dalam format "HH:MM".
   // null = tutup sepanjang hari.  (0 = Ahad ... 6 = Sabtu)
-  // ⚠️ SAHKAN waktu sebenar kedai dan ubah di sini.
   hours: {
-    0: ['11:00', '20:00'], // Ahad
-    1: ['11:00', '20:00'], // Isnin
-    2: ['11:00', '20:00'], // Selasa
-    3: ['11:00', '20:00'], // Rabu
-    4: ['11:00', '20:00'], // Khamis
-    5: ['11:00', '20:00'], // Jumaat
-    6: ['11:00', '20:00'], // Sabtu
+    0: ['14:00', '22:00'], // Ahad
+    1: ['14:00', '22:00'], // Isnin
+    2: ['14:00', '22:00'], // Selasa
+    3: ['14:00', '22:00'], // Rabu
+    4: ['14:00', '22:00'], // Khamis
+    5: ['14:00', '22:00'], // Jumaat
+    6: ['14:00', '22:00'], // Sabtu
   },
 
   // Pakej servis. "duration" = minit yang ditutup dalam jadual

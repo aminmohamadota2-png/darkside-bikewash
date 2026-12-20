@@ -1,6 +1,6 @@
-# DSRG Booking
+# Darkside Bikewash Booking
 
-Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Racing Garage**: pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
+Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Bikewash** (Kedai Din, Sentul): pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
 
 - **Tanpa pakej luar.** Hanya perlu Node.js 22.13 atau lebih baru. Database SQLite ada dalam Node.
 - **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya Full Detailing tutup 2 jam).
@@ -151,7 +151,7 @@ Secara default, kad servis papar nama, harga dan senarai apa yang termasuk. Untu
 
 Semua tetapan ada dalam **`config.js`**: waktu buka, bilangan bay, pakej, harga, tempoh, dan berapa jam lebih awal pelanggan mesti tempah. Ubah, `git push`, kemudian `git pull` dan restart di server.
 
-> ⚠️ Waktu operasi, harga servis, bilangan bay (2) sekarang ditetapkan **11:00–20:00 setiap hari** sebagai contoh. Sahkan waktu sebenar dan ubah dalam `config.js`.
+> Waktu operasi sekarang **2 petang – 10 malam setiap hari, slot setiap jam**. Harga servis dan bilangan bay (2 motor serentak) masih contoh. Ubah dalam `config.js`.
 
 ## Pulihkan dari backup
 

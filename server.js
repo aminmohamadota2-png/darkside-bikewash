@@ -463,7 +463,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, HOST, () => console.log(`DSRG booking berjalan di http://${HOST}:${PORT}  ·  admin: ${ADMIN_PATH}`));
+server.listen(PORT, HOST, () => console.log(`Darkside Bikewash booking berjalan di http://${HOST}:${PORT}  ·  admin: ${ADMIN_PATH}`));
 
 // Buang sesi tamat tempoh & had kadar lapuk setiap jam.
 setInterval(() => {
