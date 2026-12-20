@@ -3,7 +3,7 @@
 Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Racing Garage**: pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
 
 - **Tanpa pakej luar.** Hanya perlu Node.js 22.13 atau lebih baru. Database SQLite ada dalam Node.
-- **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya Polish & Ceramic tutup 5 jam).
+- **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya Full Detailing tutup 2 jam).
 - **WhatsApp kekal.** Selepas tempah, pelanggan boleh terus hantar butiran ke WhatsApp kedai.
 - **Pelanggan tak perlu akaun.** Terus pilih servis, masa, dan isi nama serta telefon.
 - **Log masuk admin** (`/admin`): akaun owner dicipta terus di browser kali pertama. Owner boleh tambah akaun staff.
@@ -141,9 +141,9 @@ systemctl restart dsrg-booking
 
 ## Letak gambar sebenar pada kad servis
 
-Secara default, setiap kad servis ada ikon ringkas atas tekstur carbon. Untuk guna gambar sebenar dari bengkel:
+Secara default, kad servis papar nama, harga dan senarai apa yang termasuk. Untuk tambah gambar sebenar dari bengkel di bahagian atas kad:
 
-1. Letak gambar dalam `public/images/` (contohnya `bike-wash.jpg`, saiz lebih kurang 1200×600, nisbah 2:1).
+1. Letak gambar dalam `public/images/` (contohnya `bike-wash.jpg`, landscape, nisbah 16:9).
 2. Dalam `config.js`, tambah `image: 'images/bike-wash.jpg',` pada servis tersebut.
 3. `git push`, kemudian `git pull` di server dan restart.
 

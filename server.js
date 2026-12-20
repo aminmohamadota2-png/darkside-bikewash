@@ -245,7 +245,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const STATIC = {
   '/': 'index.html', '/index.html': 'index.html',
   [ADMIN_PATH]: 'admin.html',
-  '/style.css': 'style.css', '/app.js': 'app.js', '/art.js': 'art.js', '/admin.js': 'admin.js',
+  '/style.css': 'style.css', '/app.js': 'app.js', '/admin.js': 'admin.js',
   '/favicon.png': 'favicon.png', '/logo.png': 'logo.png',
 };
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
@@ -265,7 +265,7 @@ function publicConfig() {
     today: dayToDate(today), maxDaysAhead: config.maxDaysAhead,
     closedWeekdays: Object.entries(HOURS).filter(([, h]) => !h).map(([d]) => +d),
     blockedDates: blocked,
-    services: config.services.map(({ id, name, price, durationLabel, desc, image }) => ({ id, name, price, durationLabel, desc, image })),
+    services: config.services.map(({ id, name, price, durationLabel, desc, includes, image }) => ({ id, name, price, durationLabel, desc, includes: includes || [], image })),
   };
 }
 

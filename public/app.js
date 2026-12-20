@@ -37,25 +37,25 @@
   // ── Step 1: packages ──
   function renderServices() {
     const box = $('#services');
-    box.replaceChildren(...state.cfg.services.map((s, i) =>
-      el('button', {
+    box.replaceChildren(...state.cfg.services.map((s, i) => {
+      const [cur, amt] = /^(.*?)(RM[\d,.]+)$/.exec(s.price)?.slice(1) || ['', s.price];
+      return el('button', {
         type: 'button', class: 'service', 'aria-pressed': 'false', 'data-id': s.id,
         onclick: () => pickService(s),
       },
-        artFor(s, i),
-        el('span', { class: 'svc-body' },
-          el('span', { class: 'svc-top' }, el('span', { class: 'svc-name' }, s.name), el('span', { class: 'svc-price' }, s.price)),
-          el('span', { class: 'svc-desc' }, s.desc),
-          el('span', { class: 'svc-dur' }, '⏱ ', s.durationLabel)),
-      )));
-  }
-
-  // Gambar sebenar (jika ada dalam config) atau ikon atas tekstur carbon.
-  function artFor(s, i) {
-    if (s.image) return el('span', { class: 'svc-art photo' }, el('img', { src: s.image, alt: s.name, loading: 'lazy' }));
-    const ic = el('span', { class: 'svc-icon' });
-    ic.innerHTML = (window.DSRG_ART || {})[s.id] || (window.DSRG_ART || {}).default || '';
-    return el('span', { class: 'svc-art' }, ic, el('span', { class: 'svc-idx' }, String(i + 1).padStart(2, '0')));
+        s.image ? el('span', { class: 'svc-photo' }, el('img', { src: s.image, alt: s.name, loading: 'lazy' })) : null,
+        el('span', { class: 'svc-head' },
+          el('span', { class: 'svc-idx' }, String(i + 1).padStart(2, '0')),
+          el('span', { class: 'svc-name' }, s.name),
+          el('span', { class: 'svc-desc' }, s.desc)),
+        el('span', { class: 'svc-price' },
+          cur ? el('span', { class: 'svc-from' }, cur.trim()) : null,
+          el('span', { class: 'svc-amt' }, amt),
+          el('span', { class: 'svc-dur' }, s.durationLabel)),
+        s.includes?.length ? el('span', { class: 'svc-list' }, s.includes.map((t) => el('span', { class: 'svc-li' }, t))) : null,
+        el('span', { class: 'svc-cta' }, el('span', { class: 'when-off' }, 'Select'), el('span', { class: 'when-on' }, '✓ Selected')),
+      );
+    }));
   }
 
   function pickService(s) {

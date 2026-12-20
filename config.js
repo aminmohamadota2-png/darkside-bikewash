@@ -43,7 +43,7 @@ module.exports = {
   // ⚠️ HARGA & TEMPOH CONTOH — tukar kepada harga sebenar.
   // Gambar sebenar (pilihan): letak fail dalam public/images/ dan tambah
   //   image: 'images/bike-wash.jpg',
-  // pada servis tersebut. Tanpa gambar, ikon ringkas digunakan.
+  // pada servis tersebut. Senarai "includes" dipaparkan sebagai tick list dalam kad.
   services: [
     {
       id: 'bike-wash',
@@ -51,7 +51,8 @@ module.exports = {
       price: 'RM15',
       duration: 30,
       durationLabel: '30 min',
-      desc: 'Snow foam wash, rinse and blow dry. Rims, tyres and exhaust wiped clean.',
+      desc: 'Quick, thorough clean for everyday riding.',
+      includes: ['Snow foam wash', 'Rim & tyre clean', 'Exhaust wipe', 'Blow dry'],
     },
     {
       id: 'wash-wax',
@@ -59,7 +60,8 @@ module.exports = {
       price: 'RM35',
       duration: 60,
       durationLabel: '45 min – 1 hr',
-      desc: 'Full bike wash plus hand wax for deep gloss and protection. Tyre shine included.',
+      desc: 'Full wash plus a hand wax for deep gloss and protection.',
+      includes: ['Everything in Bike Wash', 'Hand wax finish', 'Tyre shine'],
     },
     {
       id: 'full-detailing',
@@ -67,15 +69,8 @@ module.exports = {
       price: 'RM80',
       duration: 120,
       durationLabel: '1.5 – 2 hrs',
-      desc: 'Deep clean every corner: engine, chain, rims and plastics, then polish and sealant finish.',
-    },
-    {
-      id: 'polish-ceramic',
-      name: 'Polish & Ceramic Coating',
-      price: 'From RM250',
-      duration: 300,
-      durationLabel: '4 – 5 hrs',
-      desc: 'Paint correction polish to remove swirls, then ceramic coating for long-lasting shine.',
+      desc: 'Every corner cleaned, dressed and sealed.',
+      includes: ['Everything in Wash & Wax', 'Engine & chain degrease', 'Plastics & trim dressing', 'Sealant finish'],
     },
   ],
 };
