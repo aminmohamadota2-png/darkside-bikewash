@@ -7,7 +7,7 @@
 module.exports = {
   businessName: 'Darkside Bikewash',
   whatsapp: '60106532090', // nombor tanpa "+" atau "-"
-  address: 'Kedai Din, Sentul, Kuala Lumpur',
+  address: 'Sentul, Kuala Lumpur',
 
   // Waktu Malaysia (UTC+8). Jangan ubah.
   timezoneOffsetMinutes: 480,

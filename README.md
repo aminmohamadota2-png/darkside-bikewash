@@ -1,6 +1,6 @@
 # Darkside Bikewash Booking
 
-Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Bikewash** (Kedai Din, Sentul): pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
+Sistem tempahan online **Bike Wash & Detailing** untuk **Darkside Bikewash** (Sentul, Kuala Lumpur): pelanggan pilih servis, tarikh dan masa. Pemilik urus semua tempahan di halaman admin.
 
 - **Tanpa pakej luar.** Hanya perlu Node.js 22.13 atau lebih baru. Database SQLite ada dalam Node.
 - **Tiada double-booking.** Slot ditutup ikut tempoh servis (contohnya Full Detailing tutup 2 jam).
