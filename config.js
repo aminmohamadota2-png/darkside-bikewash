@@ -43,7 +43,7 @@ module.exports = {
   // ⚠️ HARGA & TEMPOH CONTOH — tukar kepada harga sebenar.
   // Gambar sebenar (pilihan): letak fail dalam public/images/ dan tambah
   //   image: 'images/bike-wash.jpg',
-  // pada servis tersebut. Tanpa gambar, ilustrasi beranimasi digunakan.
+  // pada servis tersebut. Tanpa gambar, ikon ringkas digunakan.
   services: [
     {
       id: 'bike-wash',

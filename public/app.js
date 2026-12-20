@@ -37,12 +37,12 @@
   // ── Step 1: packages ──
   function renderServices() {
     const box = $('#services');
-    box.replaceChildren(...state.cfg.services.map((s) =>
+    box.replaceChildren(...state.cfg.services.map((s, i) =>
       el('button', {
         type: 'button', class: 'service', 'aria-pressed': 'false', 'data-id': s.id,
         onclick: () => pickService(s),
       },
-        artFor(s),
+        artFor(s, i),
         el('span', { class: 'svc-body' },
           el('span', { class: 'svc-top' }, el('span', { class: 'svc-name' }, s.name), el('span', { class: 'svc-price' }, s.price)),
           el('span', { class: 'svc-desc' }, s.desc),
@@ -50,12 +50,12 @@
       )));
   }
 
-  // Gambar sebenar (jika ada dalam config) atau ilustrasi beranimasi.
-  function artFor(s) {
-    const box = el('span', { class: 'svc-art' });
-    if (s.image) box.append(el('img', { src: s.image, alt: '', loading: 'lazy' }));
-    else box.innerHTML = (window.DSRG_ART || {})[s.id] || (window.DSRG_ART || {}).default || '';
-    return box;
+  // Gambar sebenar (jika ada dalam config) atau ikon atas tekstur carbon.
+  function artFor(s, i) {
+    if (s.image) return el('span', { class: 'svc-art photo' }, el('img', { src: s.image, alt: s.name, loading: 'lazy' }));
+    const ic = el('span', { class: 'svc-icon' });
+    ic.innerHTML = (window.DSRG_ART || {})[s.id] || (window.DSRG_ART || {}).default || '';
+    return el('span', { class: 'svc-art' }, ic, el('span', { class: 'svc-idx' }, String(i + 1).padStart(2, '0')));
   }
 
   function pickService(s) {

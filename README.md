@@ -141,7 +141,7 @@ systemctl restart dsrg-booking
 
 ## Letak gambar sebenar pada kad servis
 
-Secara default, setiap servis ada ilustrasi motor beranimasi. Untuk guna gambar sebenar dari bengkel:
+Secara default, setiap kad servis ada ikon ringkas atas tekstur carbon. Untuk guna gambar sebenar dari bengkel:
 
 1. Letak gambar dalam `public/images/` (contohnya `bike-wash.jpg`, saiz lebih kurang 1200×600, nisbah 2:1).
 2. Dalam `config.js`, tambah `image: 'images/bike-wash.jpg',` pada servis tersebut.
