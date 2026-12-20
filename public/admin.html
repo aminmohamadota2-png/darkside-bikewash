@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Darkside Racing Garage</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand"><img src="logo.png" alt="" width="36" height="36"> DSRG <em>ADMIN</em></span>
+      <button class="btn ghost sm" id="logout" hidden>Log keluar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Log masuk -->
+    <section id="login-view" class="card login" hidden>
+      <h1>Log masuk admin</h1>
+      <form id="login-form">
+        <label>Kata laluan <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Masuk</button>
+        <p class="err" id="login-err" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Papan pemuka -->
+    <section id="app-view" hidden>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="schedule" aria-selected="true">Jadual</button>
+        <button role="tab" data-tab="pending">Belum sah <span class="badge" id="pending-count" hidden></span></button>
+        <button role="tab" data-tab="add">Tambah</button>
+        <button role="tab" data-tab="blocks">Tutup hari</button>
+        <button role="tab" data-tab="customers">Pelanggan</button>
+      </nav>
+
+      <div class="tab" id="tab-schedule">
+        <div class="toolbar">
+          <button class="btn ghost sm" id="prev" aria-label="Sebelum">‹</button>
+          <input type="date" id="sched-date">
+          <button class="btn ghost sm" id="next" aria-label="Selepas">›</button>
+          <button class="btn ghost sm" id="today">Hari ini</button>
+          <select id="range">
+            <option value="1">1 hari</option>
+            <option value="7">7 hari</option>
+          </select>
+        </div>
+        <div id="sched-list" class="blist"></div>
+      </div>
+
+      <div class="tab" id="tab-pending" hidden>
+        <p class="muted">Tempahan online yang belum disahkan. Hubungi pelanggan di WhatsApp, kemudian tekan <b>Sahkan</b>.</p>
+        <div id="pending-list" class="blist"></div>
+      </div>
+
+      <div class="tab" id="tab-add" hidden>
+        <p class="muted">Masukkan tempahan yang dibuat melalui WhatsApp, panggilan atau walk-in. Tempahan ini terus disahkan.</p>
+        <form id="add-form" class="card">
+          <label>Pakej <select name="service" id="add-service" required></select></label>
+          <label>Tarikh <input type="date" name="date" id="add-date" required></label>
+          <div>
+            <span class="lbl">Masa</span>
+            <div class="slots" id="add-slots"></div>
+            <p class="muted" id="add-slot-msg">Pilih pakej dan tarikh.</p>
+          </div>
+          <label>Nama <input name="name" required maxlength="80"></label>
+          <label>Telefon <input name="phone" type="tel" required maxlength="20"></label>
+          <label>Model motor <input name="bike" maxlength="80"></label>
+          <label>Nota <textarea name="notes" rows="2" maxlength="500"></textarea></label>
+          <button class="btn primary" type="submit">Simpan tempahan</button>
+          <p class="err" id="add-err" role="alert"></p>
+          <p class="ok" id="add-ok" role="status"></p>
+        </form>
+      </div>
+
+      <div class="tab" id="tab-blocks" hidden>
+        <form id="block-form" class="card row-form">
+          <label>Tarikh <input type="date" name="date" required></label>
+          <label class="grow">Sebab <input name="reason" maxlength="120" placeholder="cth. Cuti Tahun Baru Cina"></label>
+          <button class="btn primary" type="submit">Tutup hari ini</button>
+        </form>
+        <p class="muted">Hari yang ditutup tidak boleh ditempah online. Tempahan sedia ada tidak terjejas.</p>
+        <ul id="block-list" class="plain-list"></ul>
+      </div>
+
+      <div class="tab" id="tab-customers" hidden>
+        <input type="search" id="cust-search" placeholder="Cari nama, telefon atau motor…">
+        <p class="muted">Setem loyalti = bilangan lawatan bertanda <b>Selesai</b>.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Nama</th><th>Telefon</th><th>Motor</th><th>Setem</th><th>Tempahan</th><th>Lawatan terakhir</th></tr></thead>
+            <tbody id="cust-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

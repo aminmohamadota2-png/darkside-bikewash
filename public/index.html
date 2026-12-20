@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Slot · Darkside Racing Garage</title>
+  <meta name="description" content="Book your slot at Darkside Racing Garage, Ampang: bike wash, service, accessories installation and LED light custom.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>RACING GARAGE</em></span>
+      <span class="top-tag">Taman Pandan Mewah · Ampang</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="hero-logo" src="logo.png" alt="Darkside Racing Garage logo" width="140" height="140">
+      <div>
+        <p class="eyebrow">Darkside Racing Garage</p>
+        <h1>Book your slot now</h1>
+        <p class="lede">Bike wash, service, accessories and LED custom. Pick a time, skip the queue.</p>
+      </div>
+    </section>
+
+    <section class="step" id="step-service">
+      <h2><span class="num">1</span> Choose a service</h2>
+      <div class="services" id="services"><p class="muted">Loading packages…</p></div>
+    </section>
+
+    <section class="step" id="step-time" hidden>
+      <h2><span class="num">2</span> Pick a date &amp; time</h2>
+      <div class="dates" id="dates" role="listbox" aria-label="Date"></div>
+      <div class="slots" id="slots" role="listbox" aria-label="Time"></div>
+      <p class="muted" id="slot-msg"></p>
+    </section>
+
+    <section class="step" id="step-details" hidden>
+      <h2><span class="num">3</span> Your details</h2>
+      <div class="summary" id="summary"></div>
+      <form id="form" novalidate>
+        <label>Name
+          <input name="name" autocomplete="name" required maxlength="80" placeholder="Your name">
+        </label>
+        <label>Phone (WhatsApp)
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="012-345 6789">
+        </label>
+        <label>Motorcycle model
+          <input name="bike" maxlength="80" placeholder="e.g. Yamaha Y16ZR, Honda RS-X">
+        </label>
+        <label><span>Notes <span class="opt">(optional)</span></span>
+          <textarea name="notes" rows="3" maxlength="500" placeholder="Anything we should know?"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+        <button class="btn primary" type="submit" id="submit">Confirm booking</button>
+        <p class="err" id="form-err" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="step done" id="done" hidden>
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Booking received</h2>
+      <p class="ref">Reference <strong id="done-ref"></strong></p>
+      <dl class="done-list" id="done-list"></dl>
+      <p class="muted">We'll confirm your slot on WhatsApp. Tap below to send us your booking details now.</p>
+      <a class="btn wa" id="done-wa" target="_blank" rel="noopener">Send to WhatsApp</a>
+      <button class="btn ghost" type="button" id="again">Book another slot</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="foot-addr"></p>
+      <p><a id="foot-wa" target="_blank" rel="noopener">WhatsApp us</a> for enquiries or custom work.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

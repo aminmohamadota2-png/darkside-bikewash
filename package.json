@@ -1,0 +1,12 @@
+{
+  "name": "dsrg-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem tempahan online untuk Darkside Racing Garage",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js"
+  }
+}
