@@ -63,8 +63,27 @@
     document.querySelectorAll('.service').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === s.id)));
     show('#step-time'); show('#step-details', false); show('#book-hint', false);
     renderDates();
-    if (state.date) loadSlots(); else { $('#slots').replaceChildren(); $('#slot-msg').textContent = 'Select a date to see available times.'; }
+    if (state.date) loadSlots(); else autoPickDate();
     scrollTo('#step-time');
+  }
+
+  // Pilih hari terdekat yang masih ada slot kosong (maksimum 14 hari ke depan).
+  async function autoPickDate() {
+    const sid = state.service.id;
+    $('#slots').replaceChildren(); $('#slot-msg').textContent = 'Finding the next available slot…';
+    const days = [...document.querySelectorAll('.date:not([disabled])')].slice(0, 14).map((b) => b.dataset.date);
+    for (const d of days) {
+      try {
+        const { slots } = await api(`api/slots?service=${encodeURIComponent(sid)}&date=${d}`);
+        if (state.service?.id !== sid || state.date) return; // pelanggan dah tukar pilihan
+        if (slots.length) {
+          pickDate(d);
+          document.querySelector(`.date[data-date="${d}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          return;
+        }
+      } catch { break; }
+    }
+    if (state.service?.id === sid && !state.date) $('#slot-msg').textContent = 'Select a date to see available times.';
   }
 
   // ── Step 2: date & time ──
@@ -182,6 +201,13 @@
     } catch (e) {
       $('#services-list').replaceChildren(el('p', { class: 'err' }, 'Could not load booking. Please refresh, or WhatsApp us.'));
     }
+  }
+
+  // Butang "Book a slot" terapung (telefon): sembunyi bila bahagian tempahan sedang dilihat.
+  const floatBtn = document.querySelector('.mobile-book');
+  if (floatBtn && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { floatBtn.classList.toggle('away', es.some((e) => e.isIntersecting)); });
+    io.observe($('#services'));
   }
 
   $('#form').addEventListener('submit', submit);

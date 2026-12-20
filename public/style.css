@@ -282,7 +282,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .hero-mark { display: none; }
   .band { padding: 64px 0; }
   .contact-grid { grid-template-columns: 1fr; }
-  .mobile-book { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 15; box-shadow: 0 12px 30px -8px rgba(0,0,0,.8); }
+  .mobile-book { display: flex; position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; box-shadow: 0 12px 30px -8px rgba(0,0,0,.8); transition: transform .25s, opacity .25s; }
+  .mobile-book.away { transform: translateY(140%); opacity: 0; pointer-events: none; }
   .site .foot { padding-bottom: 96px; }
 }
 
