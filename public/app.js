@@ -36,7 +36,7 @@
 
   // ── Step 1: packages ──
   function renderServices() {
-    const box = $('#services');
+    const box = $('#services-list');
     box.replaceChildren(...state.cfg.services.map((s, i) => {
       const [cur, amt] = /^(.*?)(RM[\d,.]+)$/.exec(s.price)?.slice(1) || ['', s.price];
       return el('button', {
@@ -61,7 +61,7 @@
   function pickService(s) {
     state.service = s; state.time = null;
     document.querySelectorAll('.service').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === s.id)));
-    show('#step-time'); show('#step-details', false);
+    show('#step-time'); show('#step-details', false); show('#book-hint', false);
     renderDates();
     if (state.date) loadSlots(); else { $('#slots').replaceChildren(); $('#slot-msg').textContent = 'Select a date to see available times.'; }
     scrollTo('#step-time');
@@ -157,27 +157,30 @@
       `Hi ${state.cfg.businessName}, I've booked online.\n\nRef: ${b.ref}\nPackage: ${b.service}\nDate: ${longDate(b.date)}\nTime: ${fmt12(b.time)}\nName: ${b.name}` +
       (b.bike ? `\nBike: ${b.bike}` : ''));
     ['#step-service', '#step-time', '#step-details'].forEach((id) => show(id, false));
-    document.querySelector('.hero').hidden = true;
+    show('#book-hint', false);
     show('#done');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollTo('#done');
   }
 
   function reset() {
     Object.assign(state, { service: null, date: null, time: null });
     $('#form').reset();
     show('#done', false); show('#step-time', false); show('#step-details', false);
-    show('#step-service'); document.querySelector('.hero').hidden = false;
+    show('#step-service'); show('#book-hint');
     init();
+    scrollTo('#services');
   }
 
   async function init() {
     try {
       state.cfg = await api('api/config');
       renderServices();
-      $('#foot-addr').textContent = `${state.cfg.businessName} · ${state.cfg.address}`;
-      $('#foot-wa').href = `https://wa.me/${state.cfg.whatsapp}`;
+      const wa = `https://wa.me/${state.cfg.whatsapp}?text=${encodeURIComponent(`Hi ${state.cfg.businessName}, `)}`;
+      $('#contact-wa').href = wa;
+      $('#contact-phone').textContent = state.cfg.whatsapp.replace(/^60/, '0').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2 $3');
+      $('#contact-addr').textContent = state.cfg.address;
     } catch (e) {
-      $('#services').replaceChildren(el('p', { class: 'err' }, 'Could not load booking. Please refresh, or WhatsApp us.'));
+      $('#services-list').replaceChildren(el('p', { class: 'err' }, 'Could not load booking. Please refresh, or WhatsApp us.'));
     }
   }
 

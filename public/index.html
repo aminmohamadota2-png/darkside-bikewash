@@ -3,80 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book Your Slot · Darkside Bikewash</title>
-  <meta name="description" content="Book your bike wash or detailing slot at Darkside Bikewash, Kedai Din, Sentul. Open daily 2pm to 10pm.">
+  <title>Darkside Bikewash · Bike Wash &amp; Detailing in Sentul</title>
+  <meta name="description" content="Darkside Bikewash at Kedai Din, Sentul. Bike wash, wash & wax and full detailing by appointment. Open daily 2pm – 10pm. Book your slot online.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site">
   <header class="top">
     <div class="wrap top-inner">
-      <span class="brand"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>BIKEWASH</em></span>
-      <span class="top-tag">Kedai Din, Sentul · 2pm – 10pm daily</span>
+      <a class="brand" href="#home"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>BIKEWASH</em></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn primary sm" href="#services">Book a slot</a>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <img class="hero-logo" src="logo.png" alt="Darkside Bikewash logo" width="140" height="140">
+  <!-- Hero -->
+  <section class="hero-band" id="home">
+    <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Darkside Bikewash · Sentul</p>
-        <h1>Book your slot now</h1>
-        <p class="lede">Bike wash &amp; detailing at Kedai Din, Sentul. Open daily 2pm – 10pm. Pick your hour, skip the queue.</p>
+        <p class="eyebrow">Kedai Din, Sentul · Open daily 2pm – 10pm</p>
+        <h1>Clean bike.<br>No waiting.</h1>
+        <p class="lede">Bike wash and detailing by appointment. Pick your hour online, ride in, and we get straight to work.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#services">Book a slot</a>
+          <a class="btn ghost" href="#services">View services</a>
+        </div>
       </div>
-    </section>
+      <div class="hero-mark" aria-hidden="true">
+        <img src="logo.png" alt="" width="320" height="320">
+      </div>
+    </div>
+  </section>
 
-    <section class="step" id="step-service">
-      <h2><span class="num">1</span> Choose a service</h2>
-      <div class="services" id="services"><p class="muted">Loading packages…</p></div>
-    </section>
+  <!-- About -->
+  <section class="band" id="about">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h2 class="h2">A proper wash, on your schedule.</h2>
+      <p class="intro">Darkside Bikewash is a bike wash and detailing spot at Kedai Din, Sentul. Book a time that suits you, and your slot is kept for you when you arrive.</p>
+      <div class="features">
+        <div class="feature">
+          <span class="f-num">01</span>
+          <h3>Book online</h3>
+          <p>Choose your service and hour in under a minute. No queue when you arrive.</p>
+        </div>
+        <div class="feature">
+          <span class="f-num">02</span>
+          <h3>Open till late</h3>
+          <p>Every day from 2pm to 10pm, so you can come after work or after a ride.</p>
+        </div>
+        <div class="feature">
+          <span class="f-num">03</span>
+          <h3>Wash to full detail</h3>
+          <p>From a quick snow foam wash to a full engine, chain and trim detail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="step" id="step-time" hidden>
-      <h2><span class="num">2</span> Pick a date &amp; time</h2>
-      <div class="dates" id="dates" role="listbox" aria-label="Date"></div>
-      <div class="slots" id="slots" role="listbox" aria-label="Time"></div>
-      <p class="muted" id="slot-msg"></p>
-    </section>
+  <!-- Services + booking -->
+  <section class="band alt" id="services">
+    <div class="wrap">
+      <p class="kicker">Services</p>
+      <h2 class="h2">Pick a service to book.</h2>
 
-    <section class="step" id="step-details" hidden>
-      <h2><span class="num">3</span> Your details</h2>
-      <div class="summary" id="summary"></div>
-      <form id="form" novalidate>
-        <label>Name
-          <input name="name" autocomplete="name" required maxlength="80" placeholder="Your name">
-        </label>
-        <label>Phone (WhatsApp)
-          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="012-345 6789">
-        </label>
-        <label>Motorcycle model
-          <input name="bike" maxlength="80" placeholder="e.g. Yamaha Y16ZR, Honda RS-X">
-        </label>
-        <label><span>Notes <span class="opt">(optional)</span></span>
-          <textarea name="notes" rows="3" maxlength="500" placeholder="Anything we should know?"></textarea>
-        </label>
-        <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
-        <button class="btn primary" type="submit" id="submit">Confirm booking</button>
-        <p class="err" id="form-err" role="alert"></p>
-      </form>
-    </section>
+      <section class="step" id="step-service">
+        <h3 class="step-h"><span class="num">1</span> Choose a service</h3>
+        <div class="services" id="services-list"><p class="muted">Loading services…</p></div>
+      </section>
 
-    <section class="step done" id="done" hidden>
-      <div class="tick" aria-hidden="true">✓</div>
-      <h2>Booking received</h2>
-      <p class="ref">Reference <strong id="done-ref"></strong></p>
-      <dl class="done-list" id="done-list"></dl>
-      <p class="muted">We'll confirm your slot on WhatsApp. Tap below to send us your booking details now.</p>
-      <a class="btn wa" id="done-wa" target="_blank" rel="noopener">Send to WhatsApp</a>
-      <button class="btn ghost" type="button" id="again">Book another slot</button>
-    </section>
-  </main>
+      <p class="book-hint" id="book-hint">Select a service above to see available times.</p>
+
+      <section class="step" id="step-time" hidden>
+        <h3 class="step-h"><span class="num">2</span> Pick a date &amp; time</h3>
+        <div class="dates" id="dates" role="listbox" aria-label="Date"></div>
+        <div class="slots" id="slots" role="listbox" aria-label="Time"></div>
+        <p class="muted" id="slot-msg"></p>
+      </section>
+
+      <section class="step" id="step-details" hidden>
+        <h3 class="step-h"><span class="num">3</span> Your details</h3>
+        <div class="summary" id="summary"></div>
+        <form id="form" novalidate>
+          <label>Name
+            <input name="name" autocomplete="name" required maxlength="80" placeholder="Your name">
+          </label>
+          <label>Phone (WhatsApp)
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="012-345 6789">
+          </label>
+          <label>Motorcycle model
+            <input name="bike" maxlength="80" placeholder="e.g. Yamaha Y16ZR, Honda RS-X">
+          </label>
+          <label><span>Notes <span class="opt">(optional)</span></span>
+            <textarea name="notes" rows="3" maxlength="500" placeholder="Anything we should know?"></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+          <button class="btn primary" type="submit" id="submit">Confirm booking</button>
+          <p class="err" id="form-err" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="step done" id="done" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h3 class="done-h">Booking received</h3>
+        <p class="ref">Reference <strong id="done-ref"></strong></p>
+        <dl class="done-list" id="done-list"></dl>
+        <p class="muted">We'll confirm your slot on WhatsApp. Tap below to send us your booking details now.</p>
+        <a class="btn wa" id="done-wa" target="_blank" rel="noopener">Send to WhatsApp</a>
+        <button class="btn ghost" type="button" id="again">Book another slot</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="band" id="process">
+    <div class="wrap">
+      <p class="kicker">Process</p>
+      <h2 class="h2">How it works.</h2>
+      <ol class="process">
+        <li><span class="p-num">1</span><h3>Book your hour</h3><p>Choose a service, date and time on this page.</p></li>
+        <li><span class="p-num">2</span><h3>We confirm on WhatsApp</h3><p>You'll get a confirmation message for your slot.</p></li>
+        <li><span class="p-num">3</span><h3>Ride in</h3><p>Come to Kedai Din, Sentul at your booked time. Your slot is waiting.</p></li>
+        <li><span class="p-num">4</span><h3>Ride out clean</h3><p>We finish the job and you're back on the road.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band alt" id="faq">
+    <div class="wrap narrow">
+      <p class="kicker">FAQ</p>
+      <h2 class="h2">Questions.</h2>
+      <div class="faq">
+        <details>
+          <summary>Which service should I choose?</summary>
+          <p>Bike Wash is for regular cleaning. Wash &amp; Wax adds a hand wax for shine and protection. Full Detailing is for a deep clean of the engine, chain and trim. Not sure? WhatsApp us and we'll suggest one.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>Bike Wash takes about 30 minutes, Wash &amp; Wax about 45 minutes to an hour, and Full Detailing about 1.5 to 2 hours.</p>
+        </details>
+        <details>
+          <summary>What are your opening hours?</summary>
+          <p>Every day from 2pm to 10pm. Slots start on the hour.</p>
+        </details>
+        <details>
+          <summary>Can I walk in without booking?</summary>
+          <p>Booked slots come first. If you want to walk in, WhatsApp us first to check if there's a free slot.</p>
+        </details>
+        <details>
+          <summary>How do I change or cancel my booking?</summary>
+          <p>WhatsApp us with your booking reference (it starts with "DS-") and we'll sort it out.</p>
+        </details>
+        <details>
+          <summary>Where are you?</summary>
+          <p>Kedai Din, Sentul, Kuala Lumpur. See the map link in the contact section below.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="band contact-band" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2 class="h2">Find us in Sentul.</h2>
+        <div class="hero-cta">
+          <a class="btn wa" id="contact-wa" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn ghost" href="#services">Book a slot</a>
+        </div>
+      </div>
+      <dl class="contact-list">
+        <dt>WhatsApp / phone</dt><dd id="contact-phone">010-653 2090</dd>
+        <dt>Location</dt><dd><span id="contact-addr">Kedai Din, Sentul, Kuala Lumpur</span><br><a id="contact-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kedai+Din+Sentul+Kuala+Lumpur">Open in Google Maps</a></dd>
+        <dt>Hours</dt><dd>Daily, 2pm – 10pm</dd>
+      </dl>
+    </div>
+  </section>
 
   <footer class="foot">
-    <div class="wrap">
-      <p id="foot-addr"></p>
-      <p><a id="foot-wa" target="_blank" rel="noopener">WhatsApp us</a> for any enquiries.</p>
+    <div class="wrap foot-grid">
+      <a class="brand" href="#home"><img src="logo.png" alt="" width="36" height="36"> DARKSIDE <em>BIKEWASH</em></a>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="muted small" id="foot-addr">Kedai Din, Sentul, Kuala Lumpur · Daily 2pm – 10pm</p>
     </div>
   </footer>
+
+  <a class="mobile-book btn primary" href="#services">Book a slot</a>
 
   <script src="app.js"></script>
 </body>
